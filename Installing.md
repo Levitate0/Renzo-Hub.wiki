@@ -1,0 +1,100 @@
+# Installing Renzo Hub
+
+Renzo Hub is a client. You also need at least one server to connect to: a
+**Renzo** server (anime), a **Renzo Shiori** server (manga), or both.
+
+Every release is on the
+[Releases page](https://github.com/Levitate0/Renzo-Hub/releases) with three
+files:
+
+| File | For |
+|---|---|
+| `RenzoHub-<version>.apk` | Android phones, tablets and Android TV |
+| `RenzoHub-Setup-<version>.exe` | Windows (64-bit) |
+| `SHA256SUMS` | checksums of the two files |
+
+## Check the download (optional)
+
+On Linux or macOS, in the folder with the downloads:
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+On Windows (PowerShell), compare the output with the matching line in
+`SHA256SUMS`:
+
+```powershell
+Get-FileHash .\RenzoHub-Setup-<version>.exe -Algorithm SHA256
+```
+
+## Android phone or tablet
+
+Requires Android 7.0 (API 24) or newer.
+
+1. Download `RenzoHub-<version>.apk` on the device.
+2. Open it. If Android asks, allow your browser or file manager to
+   *install unknown apps*.
+3. Install, then open **Renzo Hub**.
+
+Updates install the same way, over the existing app; your servers, sign-ins
+and saved downloads are kept.
+
+If Android refuses to install an update with a "package conflicts" or
+"signature" error, the installed copy was signed with a different key (for
+example an old test build). Uninstall it and install the new APK. Uninstalling
+removes that copy's saved downloads.
+
+> Coming from the old standalone apps? The standalone Renzo Android app
+> upgrades in place to Renzo Hub. The old standalone Renzo Shiori Android app
+> was a different package: install Renzo Hub alongside it, sign in again, then
+> uninstall the old app.
+
+## Android TV
+
+The same APK works on Android TV and shows up in the TV launcher.
+
+1. Get the APK onto the TV — for example with a downloader app on the TV, or
+   from a computer with `adb install RenzoHub-<version>.apk`.
+2. Open **Renzo Hub** from the launcher.
+3. Sign in with a code (see [TV pairing](Features#tv)) — no typing on the
+   remote needed.
+
+## Windows
+
+1. Download `RenzoHub-Setup-<version>.exe` and run it.
+2. The installer installs for the current user only and does not need
+   administrator rights. It installs to
+   `%LOCALAPPDATA%\Programs\Renzo Hub` and adds Start menu and desktop
+   shortcuts.
+3. To update, run the newer installer. It closes a running copy of Renzo Hub
+   first and installs over it.
+
+The installer includes its own Java runtime and video player libraries
+(libVLC), so nothing else needs to be installed.
+
+To uninstall, remove **Renzo Hub** from Windows' installed apps list. Your
+settings, sign-ins and downloads in `%APPDATA%\RenzoHub` are left in place;
+delete that folder too if you want to remove everything.
+
+## First run: connecting to your servers
+
+1. Open the app and pick **Anime** (Renzo) or **Manga** (Renzo Shiori).
+2. Enter that server's address — a host name or IP and port, for example
+   `192.168.1.10:8787` or `https://manga.example.com`. Without a scheme the app
+   tries `https://` first, then `http://`. Plain `http://` works on a home
+   network.
+3. Sign in with your account on that server. Tick **Remember me** to stay
+   signed in. If you were sent an invite or a password-reset email, use the
+   "invite link" or "I have the reset link" option on the sign-in screen and
+   paste the link from the email.
+4. To use the other half, choose "Switch to …" from the menu and repeat with
+   that server's address.
+
+Each half remembers its own server and account. To point a half at another
+server later, use "Change server" in its menu (or "Use a different server" on
+the sign-in screen).
+
+**A brand-new server** with no accounts yet has to be set up from its web UI
+in a browser first (creating the owner account). The Hub signs in to existing
+accounts; it does not run a server's first-time setup.

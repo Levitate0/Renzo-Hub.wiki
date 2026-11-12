@@ -1,0 +1,319 @@
+# Features
+
+Renzo Hub has two halves: **Renzo Shiori** (manga, for a Renzo Shiori server)
+and **Renzo** (anime, for a Renzo server). Each half connects to its own
+server with its own account. This page is a user guide to both.
+
+Platform notes use these terms: **phone** = Android phone or tablet, **TV** =
+Android TV, **desktop** = the Windows app.
+
+- [Getting around](#getting-around)
+- [Signing in](#signing-in)
+- [Manga: Renzo Shiori](#manga-renzo-shiori)
+- [Anime: Renzo](#anime-renzo)
+- [Offline use](#offline-use)
+- [New-release notifications (phone)](#new-release-notifications-phone)
+- [TV](#tv)
+
+---
+
+## Getting around
+
+- **Launch picker.** The app opens on a picker with two tiles, *Anime*
+  (Renzo) and *Manga* (Renzo Shiori). The choice is not remembered. On Android
+  the picker comes back when you return after five minutes or more away.
+- **Switching halves.** "Switch to Renzo" / "Switch to Renzo Shiori" is in
+  the menu of either half, so you never have to restart the app.
+- **Layout.** On wide windows and desktop each half has a top bar with
+  section pills, search (Ctrl/⌘+K focuses it on desktop) and an avatar menu.
+  On narrow screens the sections move into a hamburger drawer.
+- **18+ content** is hidden by default. The setting is per device, toggled from
+  the avatar menu or the 18+ chip on library and browse pages.
+- **Appearance.** Both halves have theme presets and accent colours (avatar
+  menu → Appearance). The app is dark-only.
+
+## Signing in
+
+The first time you open a half you enter its server address. If you leave out
+`https://`/`http://`, the app tries https first and falls back to http. The
+address is checked before it is saved; "Use a different server" on the sign-in
+screen changes it later, and "Back to app picker" leaves the half.
+
+| | Renzo Shiori | Renzo |
+|---|---|---|
+| Username and password | yes, with **Remember me** (on by default) | yes, with **Remember me** |
+| Forgot password | "Forgot password?" sends a reset email | "Forgot password?" sends a reset email |
+| Reset password in the app | "I have the reset link" → paste the link or token | "I have the reset link" → paste the link or token |
+| Accept an invite in the app | "Have an invite link? Set your password" | "Have an invite link? Create your account" |
+| Profile picker without passwords | when the server has authentication turned off | — |
+| TV pairing | yes (default on TV) | yes (default on TV) |
+
+**Links from emails open in your browser, not the app.** To use one in the
+Hub, copy the link and paste it into the reset or invite screen; the app
+extracts the token from the full link, or accepts the bare token.
+
+**Staying signed in.** Sessions renew themselves in the background, so a
+remembered sign-in survives days away from the app. On Android, Renzo
+Shiori's tokens are kept in encrypted storage.
+
+**Devices.** In Renzo Shiori, Account → Devices lists your remembered and
+paired sign-ins with a "Sign this device out" button. Changing your password
+signs out all your other sessions.
+
+---
+
+## Manga: Renzo Shiori
+
+### Sections
+
+Library, Updates, History, Browse, Queue, Status, Sources and Downloads.
+Some actions inside them need a Manager, Admin or Owner account, exactly as on
+the web UI.
+
+### Library
+
+- Filters for status (All / Active / Paused / Unassigned / Completed),
+  category (when the server uses categorised folders), collection, genre and
+  source; sort by name or last change; five card sizes.
+- **Collections** are your own lists; series can be in several. Collections
+  and categories can be reordered by dragging or with Move up / Move down.
+- **Add Series** (or **Request Series** for accounts below Manager) searches
+  the server's sources and adds the series. "Track all" links the library to
+  a connected tracker.
+- Owners can switch between "My library" and "All libraries".
+
+### Browse
+
+Search across every installed source, filter by source and by tags
+(include or exclude), and open a series to add it, open the source page, or
+**Read** a chapter as a live preview (preview reading does not save progress).
+
+### Series page
+
+- Read / Continue / Reread, **Collect**, **Track** (when a tracker is
+  connected), **Notify** (phone only — see below).
+- Download controls: Pause/Resume downloads for the series, Hide decimals,
+  Prioritize free chapters, and a per-series **Auto-buy** override.
+- **Chapters:** filter, Download all, Check purchases, Mark all read,
+  multi-select (download, save offline, mark read/unread, delete), per-chapter
+  "Re-download from" a chosen source. Paid chapters show as
+  "Locked · purchase on source"; **Check purchases** asks the server to
+  re-check them against your site logins.
+- **Sources:** reorder a series' sources and Apply, set a per-source starting
+  chapter, disable or delete a source. An unknown source (files with no known
+  origin) has a **Search match** button that opens the *Match Source to
+  Chapters* dialog to assign those files to a source.
+
+### Reader
+
+- **Modes:** Auto (smart detect), Paged left-to-right, Paged right-to-left,
+  Double page, Webtoon (no gaps), Long strip (width-matched) and Vertical (with
+  gaps). The mode is remembered per series.
+- **Reader Settings:** page fit, page scale, page width, background colour,
+  gaps, preloading, tap zones, page number, keyboard shortcuts (rebindable),
+  infinite scroll into the next chapter, mark read on last page, and the
+  reader cache.
+- **Chapter breaks.** In the continuous modes the end of a chapter is a
+  full-width band showing the finished chapter and what is up next, with Back
+  to series. **Stop flicks at chapter breaks** (on by default) makes a fast
+  flick stop at the break instead of flying past it; a pill with the new
+  chapter's name appears when you cross into it.
+- **Very tall pages** (long webtoon images) are cut into slices so they stay
+  sharp instead of being downscaled.
+- **Switch source.** When you read a chapter that is not downloaded and more
+  than one source has it, a shuffle button in the top bar reloads it from the
+  next source ("Now reading from …").
+- **Paid chapters.** A locked chapter shows *Buy / unlock on source* (opens
+  the site in your browser) and *I bought it — check again*; it also re-checks
+  on its own. If **auto-buy** is enabled — account-wide under Account → Site
+  Logins → "Auto-buy paid chapters", or per series — opening a locked chapter
+  asks the server to buy it using your site login, shows progress, and opens
+  the chapter when it succeeds (or the server's reason when it does not). The
+  purchase itself is done by the server.
+
+### Queue
+
+Download jobs from the last seven days, filtered by All / Completed / Failed /
+Queued. **Clear completed**, and on the Failed filter **Retry all** and
+**Clear failed** (each asks for a second tap to confirm). Per job: cancel,
+open source, retry, remove from history.
+
+### Updates and History
+
+Updates lists newly found chapters and new series, with **Update now** to
+scan the library. History lists what you have read. Both group long runs of
+chapters into stacks.
+
+### Sources
+
+Four tabs (not available on TV):
+
+- **Sources** — install, uninstall and configure source extensions; pin or
+  roll back an extension version; install an extension from an APK file.
+- **Default priority order** — your ranking of sources for new series, with
+  Apply to All Series.
+- **Health** — each source your series use, marked Not working, Struggling,
+  Working or No activity, with recent failures and download success. A failing
+  source has a **Migrate** button.
+- **Migrate** — move series from one source to others: pick the source, the
+  sources to search, review the matches, choose whether to switch the old
+  source off, then migrate.
+
+### Status
+
+Warnings and critical alerts for series and sources. Owners also see the
+extension engine's state (workers, memory, download slots, restarts).
+
+### Account and administration
+
+- **Account:** avatar, email, password, offline download folder, sign out.
+- **Site Logins:** sign-ins for sites that sell chapters (username and
+  password, or a pasted session cookie), with a test button and the auto-buy
+  switch.
+- **Scrobbler / Trackers:** AniList and MyAnimeList (browser sign-in), Kitsu,
+  MangaDex and ComicVine; Sync All and Auto Sync.
+- Admins and owners also get **Users** (add, invite, edit, delete),
+  **Settings** (server settings) and **Import Series** (a step-by-step wizard
+  for importing local files).
+- **Take a tour** (avatar menu) walks through the interface.
+
+---
+
+## Anime: Renzo
+
+### Sections
+
+Discover, Library, Updates, History and Downloads, plus search from the top
+bar.
+
+- **Discover** — a spotlight of trending titles and rows for Trending,
+  Recommended and New & this season, each with *See all*.
+- **Library** — your titles, filtered by folder and list (Watchlist,
+  Favourites, your own lists), sorted by date added or name; new folders;
+  **Import AniList / MAL**.
+- **Updates** — new episodes, new seasons and coming-soon entries.
+- **History** — what you watched and what is up next.
+- **Downloads** — the **server's** download queue (what the server is
+  fetching for your library), with retry and run-now controls. Downloads to
+  your device are separate; see [Offline use](#offline-use).
+
+### Title page
+
+- Play / Continue, Watchlist, Favourite, Add to library, **Track**, and
+  **Auto-download** for series.
+- A seasons strip that follows the franchise (later seasons, OVAs, movies and
+  specials).
+- Episode list with each episode's air date ("Airs …" for upcoming ones),
+  watched and saved badges, and per-episode menus: mark watched, download on
+  the server, save to device.
+- Season actions: Download season (server), Save season offline (device; not
+  on TV), Mark season watched.
+
+### Player
+
+| | Phone and TV (Media3) | Desktop (built-in, libVLC) |
+|---|---|---|
+| Subtitles | cycle tracks; remembers your language | menu |
+| Audio track choice | — | yes, when there is more than one |
+| Playback speed | — | 0.5×–2× |
+| Seek preview frames | yes | — |
+| Keyboard | media keys, D-pad | Space/K, J/L or arrows, Up/Down volume, M, F, C, Esc |
+| Resume | yes, from the server, then the device | yes |
+| Up next | countdown card with Play now / Cancel | countdown card with Play now / Cancel |
+| Plays saved episodes offline | yes | yes |
+
+Finishing an episode marks it watched. **Autoplay** and **Skip countdown**
+(start the next episode immediately instead of after the countdown) are in
+Account → Library → Playback, and in the desktop player's settings menu.
+
+**Desktop video player.** The Windows app plays video with its own small
+binding to libVLC, the engine behind VLC; the libVLC build shipped in the
+installer is VideoLAN's LGPL-2.1 build. You can instead use an **external
+player** (mpv or VLC, found automatically or chosen by you) under Account →
+Video player, or per episode from the built-in player's settings. If libVLC
+cannot be loaded, playback falls back to the external player.
+
+### Tracking
+
+The **Track** button on a title opens a dialog with status (Watching,
+Completed, Plan to watch, Paused, Dropped, Rewatching), episode progress and
+score, and **Sync** pushes it to AniList and/or MyAnimeList. Connect your
+tracker accounts under Account → Required credentials. Watching an episode
+updates tracking on the server.
+
+### Account and administration
+
+- **Account:** profile picture, email, password, connections, sign out,
+  change server.
+- **Required credentials:** debrid services, Jimaku and AniList / MyAnimeList.
+- **Library:** defaults for new titles and playback settings.
+- **API key:** the key for the Jellyfin plugin.
+- Owners and managers also get **Users** (roles, download permission, delete,
+  and one-time invite links that expire after 7 days); owners get
+  **Settings** (email/SMTP setup).
+
+---
+
+## Offline use
+
+Both halves can save content to the device and use it without a server
+connection.
+
+- **Manga:** "Save offline" on a chapter, a selection, or "Save series
+  offline". Only chapters the server has already downloaded can be saved.
+  Saved chapters appear in **Downloads** and in the library's **Offline**
+  mode (the Online/Offline pill in the top bar). The library switches to
+  offline mode by itself when the device has no internet.
+- **Anime:** "Save to device" on an episode or "Save season offline". Only
+  episodes the server already has a file for can be saved. Both built-in
+  players play saved episodes without a network; the external player does
+  not use them.
+- **Where files go:** app storage by default, shared by both halves. You can
+  choose another folder in Renzo Shiori under Downloads → Download folder →
+  Choose… (or Account → Offline downloads): on Android through the system
+  folder picker, on desktop with a folder dialog.
+- **On Android**, downloads run with a notification and wait for an unmetered
+  network (normally Wi-Fi).
+
+Limitations to know:
+
+- Reading progress made while offline is not sent to the server later.
+- The "Auto-clean on reconnect" switch on the Downloads page currently has no
+  effect.
+
+## New-release notifications (phone)
+
+On Android phones and tablets, the Hub can notify you about new chapters and
+new episodes:
+
+- Turn it on for a whole library under Account → Notifications, or per series
+  with the **Notify** bell on a series or title page (Renzo: titles in your
+  library).
+- The app checks about every 30 minutes in the background. It asks for the
+  notification permission and offers to let the app run in the background so
+  checks are not delayed while the phone sleeps.
+- Only genuinely new numbers notify: a chapter re-added from another source or
+  a better release of an old episode does not. Manga chapters published more
+  than 14 days before they were found are skipped, and 18+ series are skipped
+  while 18+ is hidden.
+- Manga also has **Source problems** alerts (Manager and up) when a source has
+  failed on your series all day, at most once a day per source.
+- Tapping a notification opens that series.
+
+Notifications are not available on TV or desktop.
+
+## TV
+
+The same APK runs on Android TV, with both halves available from the picker.
+
+- **Sign-in by code (TV pairing).** On TV the sign-in screen shows a code and
+  a web address instead of a password form. Open that address on a phone or
+  computer where you are signed in, enter the code and approve it; the TV
+  signs in. "Type a username and password instead" is still available.
+- The layout is scaled for the TV's resolution, with D-pad focus throughout
+  and voice search in Renzo Shiori.
+- Configuration screens that are impractical with a remote — Renzo Shiori's
+  Sources, Settings, Users, Trackers, Appearance and Import — show the
+  server's web address instead, to do on a computer or tablet.
+- Not on TV: release notifications, saving a whole season offline, and a few
+  reader options (tap zones, flick stop, keyboard shortcuts).

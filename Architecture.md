@@ -194,7 +194,9 @@ are in `docs/OFFLINE-DESIGN.md`; this is how it works now.
   256 MB of disk free. Credentials are attached only for URLs on the owning
   server's host.
 - **Android.** Downloads run in a foreground service (`dataSync` type) with an
-  "Offline downloads" notification, and wait for an unmetered network. Files
+  "Offline downloads" notification, and wait for an unmetered network unless
+  the user has turned on "Download over mobile data" (`DownloadNetworkPrefs`,
+  one switch for both halves). Files
   go to app storage by default, or to a folder the user picks through the
   system folder picker (written under a `RenzoHub/` subfolder, with a
   `.nomedia` marker).
@@ -203,6 +205,12 @@ are in `docs/OFFLINE-DESIGN.md`; this is how it works now.
 - **Anime specifics.** Episode URLs are resolved when the download starts, not
   when it is queued, from the Renzo server's offline endpoint. HLS/DASH
   playlists are refused — only real files are downloaded.
+- **Back online (manga).** `OfflineSync` (feature-shiori `data/offline/`)
+  queues reader progress that could not reach the server and, once it
+  answers again, pushes it — after comparing with the server's own chapter
+  state, so nothing is ever made less read. With "Auto-clean on reconnect" on,
+  it then asks whether to remove saved chapters the server has as read,
+  sparing the chapter that is open (`OfflineWatcher`).
 
 ## Image loading
 
@@ -238,7 +246,7 @@ reading position can need tens of megabytes.
 ## Video players
 
 - **Android** — Media3 ExoPlayer (`feature-renzo/src/androidMain/.../PlayerScreen.kt`),
-  on phones and TV.
+  on phones and TV, with the desktop player's speed and audio-track menus.
 - **Desktop** — a built-in player on **libVLC through the project's own small
   JNA binding**
   ([`player/LibVlc.kt`](https://github.com/Levitate0/Renzo-Hub/blob/main/feature-renzo/src/desktopMain/kotlin/top/levitatemedia/renzo/tv/player/LibVlc.kt)),
@@ -247,7 +255,10 @@ reading position can need tens of megabytes.
   `vlc/` folder next to the app jar — the Windows installer ships VideoLAN's
   LGPL-2.1 build there, with a build-time guard against GPL plugins — or from
   the system library elsewhere. If libVLC cannot be loaded, playback falls
-  back to an external player (mpv or VLC).
+  back to an external player (mpv or VLC). The session cookie goes to the
+  external player only for a video on the server's own host, and to mpv only
+  through a short-lived private `--include` file, never on the command line;
+  VLC has no cookie option, so server-hosted episodes are refused there.
 
 ## Release notifications (Android phones and tablets)
 

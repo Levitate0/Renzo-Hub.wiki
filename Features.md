@@ -77,15 +77,16 @@ the web UI.
   source; sort by name or last change; five card sizes.
 - **Collections** are your own lists; series can be in several. Collections
   and categories can be reordered by dragging or with Move up / Move down.
-- **Add Series** (or **Request Series** for accounts below Manager) searches
-  the server's sources and adds the series. "Track all" links the library to
+- **Add Series** (Manager and up — the button is hidden below that, as the
+  server only lets managers add series) searches the server's sources and
+  adds the series. "Track all" links the library to
   a connected tracker.
 - Owners can switch between "My library" and "All libraries".
 
 ### Browse
 
 Search across every installed source, filter by source and by tags
-(include or exclude), and open a series to add it, open the source page, or
+(include or exclude), and open a series to add it (Manager and up), open the source page, or
 **Read** a chapter as a live preview (preview reading does not save progress).
 
 ### Series page
@@ -93,7 +94,9 @@ Search across every installed source, filter by source and by tags
 - Read / Continue / Reread, **Collect**, **Track** (when a tracker is
   connected), **Notify** (phone only — see below).
 - Download controls: Pause/Resume downloads for the series, Hide decimals,
-  Prioritize free chapters, and a per-series **Auto-buy** override.
+  Prioritize free chapters, and a per-series **Auto-buy** toggle (one tap
+  turns it on or off for that series; tapping back to your account setting
+  makes the series follow the account again).
 - **Chapters:** filter, Download all, Check purchases, Mark all read,
   multi-select (download, save offline, mark read/unread, delete), per-chapter
   "Re-download from" a chosen source. Paid chapters show as
@@ -140,8 +143,8 @@ open source, retry, remove from history.
 
 ### Updates and History
 
-Updates lists newly found chapters and new series, with **Update now** to
-scan the library. History lists what you have read. Both group long runs of
+Updates lists newly found chapters and new series, with **Update now**
+(Manager and up) to scan the library. History lists what you have read. Both group long runs of
 chapters into stacks.
 
 ### Sources
@@ -149,13 +152,14 @@ chapters into stacks.
 Four tabs (not available on TV):
 
 - **Sources** — install, uninstall and configure source extensions; pin or
-  roll back an extension version; install an extension from an APK file.
+  roll back an extension version (Manager and up); install an extension from
+  an APK file.
 - **Default priority order** — your ranking of sources for new series, with
   Apply to All Series.
-- **Health** — each source your series use, marked Not working, Struggling,
+- **Health** (Manager and up) — each source your series use, marked Not working, Struggling,
   Working or No activity, with recent failures and download success. A failing
   source has a **Migrate** button.
-- **Migrate** — move series from one source to others: pick the source, the
+- **Migrate** (Manager and up) — move series from one source to others: pick the source, the
   sources to search, review the matches, choose whether to switch the old
   source off, then migrate.
 
@@ -175,7 +179,9 @@ extension engine's state (workers, memory, download slots, restarts).
 - Admins and owners also get **Users** (add, invite, edit, delete),
   **Settings** (server settings) and **Import Series** (a step-by-step wizard
   for importing local files).
-- **Take a tour** (avatar menu) walks through the interface.
+- **The tour** walks through the interface. It opens by itself the first
+  time an account signs in (once per account, remembered on the server like
+  the web's), and **Take a tour** in the avatar menu replays it.
 
 ---
 
@@ -214,8 +220,8 @@ bar.
 | | Phone and TV (Media3) | Desktop (built-in, libVLC) |
 |---|---|---|
 | Subtitles | cycle tracks; remembers your language | menu |
-| Audio track choice | — | yes, when there is more than one |
-| Playback speed | — | 0.5×–2× |
+| Audio track choice | yes, when there is more than one | yes, when there is more than one |
+| Playback speed | 0.5×–2× | 0.5×–2× |
 | Seek preview frames | yes | — |
 | Keyboard | media keys, D-pad | Space/K, J/L or arrows, Up/Down volume, M, F, C, Esc |
 | Resume | yes, from the server, then the device | yes |
@@ -231,7 +237,11 @@ binding to libVLC, the engine behind VLC; the libVLC build shipped in the
 installer is VideoLAN's LGPL-2.1 build. You can instead use an **external
 player** (mpv or VLC, found automatically or chosen by you) under Account →
 Video player, or per episode from the built-in player's settings. If libVLC
-cannot be loaded, playback falls back to the external player.
+cannot be loaded, playback falls back to the external player. Your sign-in is
+only handed to the external player for episodes stored on your own server,
+never for debrid streams; mpv receives it through a private temporary file
+rather than the command line. VLC has no way to accept it, so for episodes
+stored on the server use mpv or the built-in player.
 
 ### Tracking
 
@@ -246,7 +256,8 @@ updates tracking on the server.
 - **Account:** profile picture, email, password, connections, sign out,
   change server.
 - **Required credentials:** debrid services, Jimaku and AniList / MyAnimeList.
-- **Library:** defaults for new titles and playback settings.
+- **Library:** defaults for new titles and playback settings, and on Android
+  **Download over mobile data** for saving episodes to the device.
 - **API key:** the key for the Jellyfin plugin.
 - Owners and managers also get **Users** (roles, download permission, delete,
   and one-time invite links that expire after 7 days); owners get
@@ -273,13 +284,15 @@ connection.
   Choose… (or Account → Offline downloads): on Android through the system
   folder picker, on desktop with a folder dialog.
 - **On Android**, downloads run with a notification and wait for an unmetered
-  network (normally Wi-Fi).
-
-Limitations to know:
-
-- Reading progress made while offline is not sent to the server later.
-- The "Auto-clean on reconnect" switch on the Downloads page currently has no
-  effect.
+  network (normally Wi-Fi) unless **Download over mobile data** is on (Renzo
+  Shiori → Downloads, or Renzo → Account → Library; one setting for both).
+- **Reading progress made offline** is kept on the device and sent to the
+  server once it can be reached again. It never makes a chapter less read
+  than the server already has it.
+- **Auto-clean on reconnect** (Downloads page, on by default): when you are
+  back online after being offline, the app asks whether to remove the saved
+  chapters you have already read. Unread chapters and the one you are
+  reading are always kept, and nothing is removed without your answer.
 
 ## New-release notifications (phone)
 

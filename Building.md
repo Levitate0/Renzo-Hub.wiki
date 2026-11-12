@@ -99,8 +99,8 @@ offline manifest migration).
 
 ## The Windows installer
 
-`tools/build-windows-exe.sh` produces a signed `RenzoHub-Setup.exe` from a
-Linux machine. In order, it:
+`tools/build-windows-exe.sh` produces `RenzoHub-Setup.exe` (signed when a
+certificate is supplied) from a Linux machine. In order, it:
 
 1. builds the uber jar with the Windows Skiko natives
    (`-PhubDesktopOs=windows`) and checks the Windows DLL is inside;
@@ -112,8 +112,8 @@ Linux machine. In order, it:
    remaining plugin declares a GPL licence, so the shipped player stays
    LGPL-2.1. A licence file and a notice are written next to the DLLs;
 4. compiles a small NSIS launcher (`RenzoHub.exe`, which starts the bundled
-   `javaw` against the jar) and the NSIS installer, and Authenticode-signs both
-   with `osslsigncode`;
+   `javaw` against the jar) and the NSIS installer, and — when `SIGN_DIR` is
+   set — Authenticode-signs both with `osslsigncode`;
 5. copies the installer and a `.sha256` file to the output directory.
 
 Environment variables it reads:
@@ -121,16 +121,17 @@ Environment variables it reads:
 | Variable | Meaning |
 |---|---|
 | `VERSION` | Version written into the installer and the uninstall entry. **Defaults to `1.0.0`** — always set it for a release. |
-| `OUT_DIR` | Where the finished installer is copied. Set it; the default is a path on the maintainer's machine. |
+| `OUT_DIR` | Where the finished installer is copied (default `build/out` in the repository). |
 | `WORK` | Scratch directory (default `/tmp/renzohub-exe`). The JDK and libVLC downloads are cached here. |
+| `SIGN_DIR` | Folder holding `hub-codesign.pfx` and `hub-codesign-password.txt`. Unset: the installer is built **unsigned** (the script says so). Set but unreadable: the script stops. |
 
-Code signing: the script reads a PKCS#12 certificate and a file holding its
-password from the signing directory named by `SIGN_DIR` near the top of the
-script. Edit that line to point at your own certificate before running it; the
-script stops if the files are missing.
+Code signing: point `SIGN_DIR` at a folder with your PKCS#12 certificate
+(`hub-codesign.pfx`) and a file holding its password
+(`hub-codesign-password.txt`). Nothing in the repository names a signing
+location.
 
 ```bash
-VERSION=1.6.13 OUT_DIR=$HOME/renzohub-out tools/build-windows-exe.sh
+VERSION=1.6.13 OUT_DIR=$HOME/renzohub-out SIGN_DIR=$HOME/signing tools/build-windows-exe.sh
 ```
 
 What the installer does on the user's machine: installs per-user (no admin

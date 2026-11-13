@@ -70,6 +70,9 @@ Library, Updates, History, Browse, Queue, Status, Sources and Downloads.
 Some actions inside them need a Manager, Admin or Owner account, exactly as on
 the web UI.
 
+Text copied across several lines and pasted into a search box arrives as one
+line, with the line breaks turned into spaces.
+
 ### Library
 
 - Filters for status (All / Active / Paused / Unassigned / Completed),

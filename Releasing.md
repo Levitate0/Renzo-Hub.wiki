@@ -13,7 +13,8 @@ three files:
 
 Requirements for building them are on the [Building](Building) page. You need
 the real release keystore (via `key.properties`) and the code-signing
-certificate for the installer; a debug-signed APK cannot upgrade existing
+certificate for the installer. Without `key.properties` the release build
+stops instead of signing with the debug key, which could not upgrade existing
 installs.
 
 ## 1. Bump the version

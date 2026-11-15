@@ -87,6 +87,26 @@ implemented in `AutoScroll.kt`.
 ## Networking and authentication
 
 Each half talks to its own server and keeps its own server URL and sign-in.
+
+### Connecting: https first, no silent downgrade
+
+Both Connect screens follow the same rules
+([`ServerOrigin.kt`](https://github.com/Levitate0/Renzo-Hub/blob/main/core/src/jvmShared/kotlin/top/levitatemedia/renzo/hub/core/ServerOrigin.kt)):
+
+- An address typed with a scheme is used exactly as typed.
+- A bare address is tried over `https://` first. If only `http://` answers,
+  the app offers it behind a **Not secure** warning ("Connect anyway (not
+  secure)"), and never takes it on its own.
+- A certificate failure (expired, self-signed, wrong name, interception) is
+  reported, never worked around with http.
+- While a half is connected over http, its sign-in screen and account menu show
+  **Not secure**.
+
+Android still permits cleartext traffic (`network_security_config.xml`),
+because a LAN server reached by IP usually has no certificate. The rules above
+are what keep that from becoming a silent downgrade. Trust anchors are the
+system CAs only.
+
 The two servers authenticate differently:
 
 | | Renzo (anime) | Renzo Shiori (manga) |
@@ -101,10 +121,19 @@ The two servers authenticate differently:
 is a registry of request signers, one per half. Each half registers a
 `RequestSigner` (sign a request, observe every response, renew after a 401)
 together with a function returning its current server URL. Shared code — the
-image loader and the offline downloader — asks `HubSession` which half a URL
-belongs to by matching its host (and port, if both servers share a host).
-**A request to any other host gets no credentials at all**, so covers or
-downloads served from third-party hosts never receive a session.
+image loader, the offline downloader and the players — asks `HubSession` which
+half a URL belongs to by matching its **origin**: scheme, host and port. The
+one exception is an upgrade: a server saved as `http://` keeps its credentials
+on `https://` at the same host, on port 443 or the saved port. **A request to
+any other origin gets no credentials at all**, so covers or downloads served
+from third-party hosts never receive a session, and an https session is never
+sent over http.
+
+A network interceptor (`credentialGuard`) also strips `Cookie`,
+`Authorization` and `X-Renzo-User` from every hop of a redirect that leaves
+the server's origin. OkHttp would otherwise carry a hand-set `Cookie` across a
+redirect to another host. The Shiori refresh-cookie jar ignores cookies from
+other origins. Debug logging redacts credential headers and bodies.
 
 ### Session renewal and rotation
 
@@ -137,8 +166,14 @@ server's grace cover the overlap.
 
 | | Android | Desktop |
 |---|---|---|
-| Shiori tokens | `EncryptedSharedPreferences` (AES-256). Before the first unlock after a reboot it uses a temporary fallback store and migrates it once the encrypted store opens. | `shiori_session.properties` in the config directory (plain text) |
-| Renzo cookie and preferences | private `SharedPreferences` `renzo_tv` | `renzo_tv.properties` in the config directory |
+| Shiori tokens | `EncryptedSharedPreferences` `renzo_secure` (AES-256, key in the Android Keystore). Before the first unlock after a reboot it uses a temporary fallback store and migrates it once the encrypted store opens. | `shiori_session_secure.properties`: each value sealed with DPAPI on Windows; an owner-only (`rw-------`) file on Linux and macOS |
+| Renzo session cookie | `EncryptedSharedPreferences` `renzo_tv_secure`, with the same fallback | `renzo_tv_secure.properties`, sealed the same way |
+| Server address and other preferences | private `SharedPreferences` (`renzo_tv` and others) | `shiori_session.properties`, `renzo_tv.properties` and others, owner-only on Linux and macOS |
+
+Sessions saved in plain files by older versions are moved into the secure
+store on first read, so an upgrade keeps the sign-in. A DPAPI-sealed value
+copied to another Windows account or PC can't be opened, and reads as signed
+out.
 
 The desktop config directory is `%APPDATA%\RenzoHub` on Windows,
 `~/Library/Application Support/RenzoHub` on macOS and
@@ -146,8 +181,8 @@ The desktop config directory is `%APPDATA%\RenzoHub` on Windows,
 one `.properties` file, written atomically under a file lock. Uninstalling the
 Windows app does not remove this directory.
 
-Android backup rules exclude the encrypted token store, offline media and the
-crash file.
+Android backup and device-transfer rules exclude both encrypted stores and
+their fallbacks, offline media and the crash file.
 
 ### TV pairing
 
@@ -199,7 +234,10 @@ are in `docs/OFFLINE-DESIGN.md`; this is how it works now.
   one switch for both halves). Files
   go to app storage by default, or to a folder the user picks through the
   system folder picker (written under a `RenzoHub/` subfolder, with a
-  `.nomedia` marker).
+  `.nomedia` marker). App storage is the external app folder on Android 11
+  and later, where it is private to the app. On Android 10 and older, other
+  apps can read that folder, so new downloads go to internal storage instead;
+  files already in the old place still resolve and are never moved.
 - **Desktop.** The same engine runs in-process. Files go to
   `%APPDATA%\RenzoHub\offline` by default, or a folder chosen in the app.
 - **Anime specifics.** Episode URLs are resolved when the download starts, not
@@ -256,9 +294,21 @@ reading position can need tens of megabytes.
   LGPL-2.1 build there, with a build-time guard against GPL plugins — or from
   the system library elsewhere. If libVLC cannot be loaded, playback falls
   back to an external player (mpv or VLC). The session cookie goes to the
-  external player only for a video on the server's own host, and to mpv only
+  external player only for a video on the server's own origin, and to mpv only
   through a short-lived private `--include` file, never on the command line;
-  VLC has no cookie option, so server-hosted episodes are refused there.
+  VLC has no cookie option, so server-hosted episodes are refused there. Only a
+  plain `http(s)` URL is handed over, after `--` for mpv, and the title is
+  scrubbed of quotes and control characters. On Windows the app sets
+  `jdk.lang.Process.allowAmbiguousCommands=false`, so an argument can't split
+  into extra options.
+
+## Links and the clipboard
+
+- **Links** from servers and source sites are opened only when they are an
+  absolute `http(s)` URL with a host (`WebUrl.kt`). `file:`, `intent:`,
+  `content:`, `javascript:` and app schemes are refused.
+- **Sensitive copies.** The API key, the OPDS address and invite links are
+  copied with Android's sensitive-clipboard flag (`HubPlatform.copySensitive`).
 
 ## Release notifications (Android phones and tablets)
 

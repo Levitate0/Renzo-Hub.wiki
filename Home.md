@@ -13,6 +13,8 @@ Downloads are on the [Releases page](https://github.com/Levitate0/Renzo-Hub/rele
   downloads; first-run server setup.
 - **[Features](Features)** — the user guide to both halves: library, reader,
   sources, player, tracking, offline use, notifications and TV.
+- **[Security](Security)** — https and the "Not secure" warning, where your
+  sign-in goes and how it is stored, links, the clipboard and the installer.
 
 ## For developers
 

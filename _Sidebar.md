@@ -3,6 +3,7 @@
 **Using Renzo Hub**
 - [Installing](Installing)
 - [Features](Features)
+- [Security](Security)
 
 **Development**
 - [Architecture](Architecture)

@@ -39,12 +39,15 @@ sdk.dir=/path/to/your/android/sdk
 
 Android Studio writes this file for you when it opens the project.
 
-### `key.properties` (release signing, optional)
+### `key.properties` (release signing)
 
 Untracked, and never committed. `app/build.gradle.kts` reads it from the
-repository root. If it is absent, `assembleRelease` falls back to the debug
-key, so the tree builds anywhere — but a debug-signed APK cannot upgrade an
-install signed with the real key.
+repository root. **Release and beta builds need it.** Without it the code still
+compiles, but packaging or signing a `release` or `beta` APK or bundle stops
+with `key.properties is missing`. There is no debug-key fallback any more: a
+"release" signed with the public debug key looks shippable but can't update a
+real install. For a local build without the release key, use
+`:app:assembleDebug`.
 
 ```properties
 keystoreFile=/path/to/your-release.keystore
@@ -61,8 +64,8 @@ Keep the keystore itself outside the repository.
 
 ```bash
 ./gradlew :app:assembleDebug      # app/build/outputs/apk/debug/
-./gradlew :app:assembleRelease    # R8 + resource shrinking; signed via key.properties
-./gradlew :app:assembleBeta       # release build with applicationId suffix .beta
+./gradlew :app:assembleRelease    # R8 + resource shrinking; needs key.properties
+./gradlew :app:assembleBeta       # release build with applicationId suffix .beta; needs key.properties
 ./gradlew :app:assembleDemo       # screenshot build, applicationId suffix .demo
 ```
 
@@ -94,8 +97,9 @@ cross-building the Windows jar on Linux possible.
 ./gradlew :core:testDebugUnitTest
 ```
 
-The unit tests live in `core/src/androidUnitTest` (JSON round-trips and the
-offline manifest migration).
+The unit tests live in `core/src/androidUnitTest` (JSON round-trips, the
+offline manifest migration, server-origin matching, link checking and the
+secret-value migration).
 
 ## The Windows installer
 
@@ -104,8 +108,10 @@ certificate is supplied) from a Linux machine. In order, it:
 
 1. builds the uber jar with the Windows Skiko natives
    (`-PhubDesktopOs=windows`) and checks the Windows DLL is inside;
-2. downloads a Windows JDK 21 once (cached in the work directory) and
-   cross-links a trimmed Windows JRE with the local JDK 21 `jlink`;
+2. downloads one exact Windows JDK build, **Temurin 21.0.13+9**, checks it
+   against its pinned SHA-256 (and stops on a mismatch), caches it in the work
+   directory, and cross-links a trimmed Windows JRE with the local JDK 21
+   `jlink`. A cached JDK of any other version is replaced;
 3. stages libVLC for the built-in video player — VideoLAN's
    `VideoLAN.LibVLC.Windows` NuGet package, pinned by SHA-256, with unused
    and GPL-wrapping plugins removed. The script **refuses to continue** if any
@@ -113,7 +119,10 @@ certificate is supplied) from a Linux machine. In order, it:
    LGPL-2.1. A licence file and a notice are written next to the DLLs;
 4. compiles a small NSIS launcher (`RenzoHub.exe`, which starts the bundled
    `javaw` against the jar) and the NSIS installer, and — when `SIGN_DIR` is
-   set — Authenticode-signs both with `osslsigncode`;
+   set — Authenticode-signs both with `osslsigncode`. The certificate password
+   is copied into a private temporary file (mode 600, deleted on exit) and
+   passed with `-readpass`, never on the command line, where other local users
+   could see it in the process list;
 5. copies the installer and a `.sha256` file to the output directory.
 
 Environment variables it reads:
@@ -137,7 +146,12 @@ VERSION=1.6.13 OUT_DIR=$HOME/renzohub-out SIGN_DIR=$HOME/signing tools/build-win
 What the installer does on the user's machine: installs per-user (no admin
 prompt) into `%LOCALAPPDATA%\Programs\Renzo Hub`, adds Start Menu and desktop
 shortcuts, registers an uninstaller under the current user, and closes any
-running copy of the app first so an upgrade can overwrite it in place.
+running copy of the app first so an upgrade can overwrite it in place. A chosen
+folder (also a silent install's `/D=`) always gets its own `Renzo Hub`
+subfolder, so the installer never installs straight into, say, Documents. The
+uninstaller deletes only what it installed (`jre`, `vlc`, `RenzoHub.exe`,
+`RenzoHub.jar`, `set-aumid.ps1`, `Uninstall.exe`), then the folder only if it
+is empty.
 
 ## Known gotcha: build the APK before any desktop target
 

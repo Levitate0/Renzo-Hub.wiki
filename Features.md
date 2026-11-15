@@ -35,9 +35,14 @@ Android TV, **desktop** = the Windows app.
 ## Signing in
 
 The first time you open a half you enter its server address. If you leave out
-`https://`/`http://`, the app tries https first and falls back to http. The
-address is checked before it is saved; "Use a different server" on the sign-in
-screen changes it later, and "Back to app picker" leaves the half.
+`https://`/`http://`, the app tries https first. It never falls back to http on
+its own: if the server only answers over http, it asks first with a **Not
+secure** warning and **Connect anyway (not secure)**, and then shows **Not
+secure** on the sign-in screen and in the account menu while you are connected
+that way. An address typed with `https://` is never downgraded, and a server
+whose certificate isn't trusted is refused. The address is checked before it is
+saved; "Use a different server" on the sign-in screen changes it later, and
+"Back to app picker" leaves the half. See [Installing](Installing#first-run-connecting-to-your-servers).
 
 | | Renzo Shiori | Renzo |
 |---|---|---|
@@ -53,8 +58,19 @@ Hub, copy the link and paste it into the reset or invite screen; the app
 extracts the token from the full link, or accepts the bare token.
 
 **Staying signed in.** Sessions renew themselves in the background, so a
-remembered sign-in survives days away from the app. On Android, Renzo
-Shiori's tokens are kept in encrypted storage.
+remembered sign-in survives days away from the app. Both halves keep their
+sign-in encrypted: with the Android Keystore on Android, and with Windows'
+own encryption (DPAPI) on Windows. On Linux and macOS the files can only be
+read by your user. Sign-ins are left out of Android backups and device
+transfers, so a restored phone signs in again.
+
+**Your sign-in only goes to your server.** It is sent only to the exact
+address you connected to (scheme, host and port), and removed from any request
+that is redirected to another host.
+
+**Sensitive copies.** Copying an API key, your OPDS address or an invite link
+marks the clipboard entry as sensitive, so recent Android versions hide it from
+clipboard previews.
 
 **Devices.** In Renzo Shiori, Account → Devices lists your remembered and
 paired sign-ins with a "Sign this device out" button. Changing your password
@@ -133,9 +149,9 @@ Search across every installed source, filter by source and by tags
   the site in your browser) and *I bought it — check again*; it also re-checks
   on its own. If **auto-buy** is enabled — account-wide under Account → Site
   Logins → "Auto-buy paid chapters", or per series — opening a locked chapter
-  asks the server to buy it using your site login, shows progress, and opens
+  asks the server to buy it using the site login, shows progress, and opens
   the chapter when it succeeds (or the server's reason when it does not). The
-  purchase itself is done by the server.
+  purchase itself is done by the server, and only for the Owner's series.
 
 ### Queue
 
@@ -155,8 +171,10 @@ chapters into stacks.
 Four tabs (not available on TV):
 
 - **Sources** — install, uninstall and configure source extensions; pin or
-  roll back an extension version (Manager and up); install an extension from
-  an APK file.
+  roll back an extension version (Manager and up). Installing an extension
+  nobody has installed yet needs Manager and up; anyone can turn on one that
+  is. Installing from an APK file, sideloading a version, and an extension's
+  **Settings…** are Owner only, and hidden for everyone else.
 - **Default priority order** — your ranking of sources for new series, with
   Apply to All Series.
 - **Health** (Manager and up) — each source your series use, marked Not working, Struggling,
@@ -174,14 +192,16 @@ extension engine's state (workers, memory, download slots, restarts).
 ### Account and administration
 
 - **Account:** avatar, email, password, offline download folder, sign out.
-- **Site Logins:** sign-ins for sites that sell chapters (username and
-  password, or a pasted session cookie), with a test button and the auto-buy
-  switch.
+- **Site Logins** (Owner only): sign-ins for sites that sell chapters
+  (username and password, or a pasted session cookie), with a test button and
+  the auto-buy switch.
 - **Scrobbler / Trackers:** AniList and MyAnimeList (browser sign-in), Kitsu,
-  MangaDex and ComicVine; Sync All and Auto Sync.
-- Admins and owners also get **Users** (add, invite, edit, delete),
-  **Settings** (server settings) and **Import Series** (a step-by-step wizard
-  for importing local files).
+  MangaDex and ComicVine; Sync All and Auto Sync. The ComicVine key serves the
+  whole server, so only the Owner sets it.
+- Admins and owners also get **Users** (add, invite, edit, delete). Only the
+  Owner gets **Settings** (server settings) and **Import Series** (a
+  step-by-step wizard for importing local files).
+- Controls your role can't use are hidden, as on the web UI.
 - **The tour** walks through the interface. It opens by itself the first
   time an account signs in (once per account, remembered on the server like
   the web's), and **Take a tour** in the avatar menu replays it.
@@ -244,7 +264,9 @@ cannot be loaded, playback falls back to the external player. Your sign-in is
 only handed to the external player for episodes stored on your own server,
 never for debrid streams; mpv receives it through a private temporary file
 rather than the command line. VLC has no way to accept it, so for episodes
-stored on the server use mpv or the built-in player.
+stored on the server use mpv or the built-in player. Only a plain `http(s)`
+address is ever handed to an external player, after `--` for mpv, so nothing
+from a server or AniList can be read as a player option.
 
 ### Tracking
 
@@ -257,7 +279,8 @@ updates tracking on the server.
 ### Account and administration
 
 - **Account:** profile picture, email, password, connections, sign out,
-  change server.
+  change server. Changing your email asks for your current password (needs a
+  Renzo server from 1.5.2).
 - **Required credentials:** debrid services, Jimaku and AniList / MyAnimeList.
 - **Library:** defaults for new titles and playback settings, and on Android
   **Download over mobile data** for saving episodes to the device.
@@ -282,7 +305,8 @@ connection.
   episodes the server already has a file for can be saved. Both built-in
   players play saved episodes without a network; the external player does
   not use them.
-- **Where files go:** app storage by default, shared by both halves. You can
+- **Where files go:** app storage by default, shared by both halves. On
+  Android 10 and older that is internal storage, which other apps can't read. You can
   choose another folder in Renzo Shiori under Downloads → Download folder →
   Choose… (or Account → Offline downloads): on Android through the system
   folder picker, on desktop with a folder dialog.

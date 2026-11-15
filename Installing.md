@@ -40,6 +40,10 @@ Requires Android 7.0 (API 24) or newer.
 Updates install the same way, over the existing app; your servers, sign-ins
 and saved downloads are kept.
 
+On Android 10 and older, new offline downloads are kept in the app's internal
+storage, because the shared app folder there can be read by other apps.
+Downloads you already have stay where they are.
+
 If Android refuses to install an update with a "package conflicts" or
 "signature" error, the installed copy was signed with a different key (for
 example an old test build). Uninstall it and install the new APK. Uninstalling
@@ -66,24 +70,36 @@ The same APK works on Android TV and shows up in the TV launcher.
 2. The installer installs for the current user only and does not need
    administrator rights. It installs to
    `%LOCALAPPDATA%\Programs\Renzo Hub` and adds Start menu and desktop
-   shortcuts.
+   shortcuts. If you pick another folder, it installs into a `Renzo Hub`
+   folder inside it, never straight into the folder you picked.
 3. To update, run the newer installer. It closes a running copy of Renzo Hub
    first and installs over it.
 
 The installer includes its own Java runtime and video player libraries
 (libVLC), so nothing else needs to be installed.
 
-To uninstall, remove **Renzo Hub** from Windows' installed apps list. Your
-settings, sign-ins and downloads in `%APPDATA%\RenzoHub` are left in place;
-delete that folder too if you want to remove everything.
+To uninstall, remove **Renzo Hub** from Windows' installed apps list. The
+uninstaller removes only the files it installed, and the install folder only if
+nothing else is left in it. Your settings, sign-ins and downloads in
+`%APPDATA%\RenzoHub` are left in place; delete that folder too if you want to
+remove everything.
 
 ## First run: connecting to your servers
 
 1. Open the app and pick **Anime** (Renzo) or **Manga** (Renzo Shiori).
 2. Enter that server's address — a host name or IP and port, for example
-   `192.168.1.10:8787` or `https://manga.example.com`. Without a scheme the app
-   tries `https://` first, then `http://`. Plain `http://` works on a home
-   network.
+   `192.168.1.10:8787` or `https://manga.example.com`.
+   - Without a scheme the app tries `https://` first. If the server only
+     answers over plain `http://`, the app asks first, with a **Not secure**
+     warning. Choose **Connect anyway (not secure)** only for a server on a
+     network you trust. While connected that way, the sign-in screen and the
+     account menu show **Not secure**.
+   - An address typed with `https://` is used exactly as typed. It is never
+     switched to `http://`.
+   - A server whose HTTPS certificate isn't trusted (expired, self-signed, or
+     something intercepting the connection) is refused. Fix the certificate, or,
+     for a server on your own network, type its address starting with
+     `http://`.
 3. Sign in with your account on that server. Tick **Remember me** to stay
    signed in. If you were sent an invite or a password-reset email, use the
    "invite link" or "I have the reset link" option on the sign-in screen and

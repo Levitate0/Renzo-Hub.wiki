@@ -26,7 +26,9 @@ Android TV, **desktop** = the Windows app.
   the menu of either half, so you never have to restart the app.
 - **Layout.** On wide windows and desktop each half has a top bar with
   section pills, search (Ctrl/⌘+K focuses it on desktop) and an avatar menu.
-  On narrow screens the sections move into a hamburger drawer.
+  On narrow screens the sections move into a hamburger drawer, and search is
+  an icon that opens the search field; the Online pill steps aside while it is
+  open and closing it clears the search. Both halves work the same way.
 - **18+ content** is hidden by default. The setting is per device, toggled from
   the avatar menu or the 18+ chip on library and browse pages.
 - **Appearance.** Both halves have theme presets and accent colours (avatar
@@ -247,11 +249,13 @@ bar.
 | Playback speed | 0.5×–2× | 0.5×–2× |
 | Seek preview frames | yes | — |
 | Keyboard | media keys, D-pad | Space/K, J/L or arrows, Up/Down volume, M, F, C, Esc |
-| Resume | yes, from the server, then the device | yes |
+| Resume | yes, from the server (so from any device), then the device | yes |
+| Touch | tap shows the controls; tap the video again to hide them | — |
 | Up next | countdown card with Play now / Cancel | countdown card with Play now / Cancel |
 | Plays saved episodes offline | yes | yes |
 
-Finishing an episode marks it watched. **Autoplay** and **Skip countdown**
+A title's Play button reads **Resume E3 · 12:04** when you stopped part-way
+through an episode, and opens it there. Finishing an episode marks it watched. **Autoplay** and **Skip countdown**
 (start the next episode immediately instead of after the countdown) are in
 Account → Library → Playback, and in the desktop player's settings menu.
 

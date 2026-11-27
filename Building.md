@@ -117,9 +117,14 @@ certificate is supplied) from a Linux machine. In order, it:
    and GPL-wrapping plugins removed. The script **refuses to continue** if any
    remaining plugin declares a GPL licence, so the shipped player stays
    LGPL-2.1. A licence file and a notice are written next to the DLLs;
-4. compiles a small NSIS launcher (`RenzoHub.exe`, which starts the bundled
-   `javaw` against the jar) and the NSIS installer, and — when `SIGN_DIR` is
-   set — Authenticode-signs both with `osslsigncode`. The certificate password
+4. writes `jre\bin\RenzoHub.exe`, a copy of the JRE's `javaw.exe` whose
+   version info and icon say Renzo Hub (`hub-desktop/windows/brand-javaw.mjs`,
+   using the `resedit` npm package at a pinned version; needs Node), so Task
+   Manager lists the app as "Renzo Hub" rather than "OpenJDK Platform binary".
+   It then compiles a small NSIS launcher (`RenzoHub.exe` in the install
+   folder, which starts that branded `javaw` against the jar) and the NSIS
+   installer, and — when `SIGN_DIR` is set — Authenticode-signs all three
+   with `osslsigncode`. The certificate password
    is copied into a private temporary file (mode 600, deleted on exit) and
    passed with `-readpass`, never on the command line, where other local users
    could see it in the process list;

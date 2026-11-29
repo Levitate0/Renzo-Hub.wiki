@@ -195,8 +195,9 @@ extension engine's state (workers, memory, download slots, restarts).
 
 - **Account:** avatar, email, password, offline download folder, sign out.
 - **Site Logins** (Owner only): sign-ins for sites that sell chapters
-  (username and password, or a pasted session cookie), with a test button and
-  the auto-buy switch.
+  (username and password, or a pasted session cookie), with a test button,
+  the auto-buy switch, and auto-buy's limits: most coins per chapter and most
+  chapters per day (1.6.21, needs Renzo Shiori 1.6.18).
 - **Scrobbler / Trackers:** AniList and MyAnimeList (browser sign-in), Kitsu,
   MangaDex and ComicVine; Sync All and Auto Sync. The ComicVine key serves the
   whole server, so only the Owner sets it.

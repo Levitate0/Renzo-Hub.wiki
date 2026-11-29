@@ -310,6 +310,9 @@ connection.
   episodes the server already has a file for can be saved. Both built-in
   players play saved episodes without a network; the external player does
   not use them.
+- **Interrupted saves resume:** a batch cut off part-way (Android closing
+  the app, the window closed on Windows) stays queued and carries on the next
+  time the app opens, skipping what already finished (1.6.22+).
 - **Where files go:** app storage by default, shared by both halves. On
   Android 10 and older that is internal storage, which other apps can't read. You can
   choose another folder in Renzo Shiori under Downloads → Download folder →

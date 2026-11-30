@@ -289,7 +289,6 @@ updates tracking on the server.
 - **Required credentials:** debrid services, Jimaku and AniList / MyAnimeList.
 - **Library:** defaults for new titles and playback settings, and on Android
   **Download over mobile data** for saving episodes to the device.
-- **API key:** the key for the Jellyfin plugin.
 - Owners and managers also get **Users** (roles, download permission, delete,
   and one-time invite links that expire after 7 days); owners get
   **Settings** (email/SMTP setup).

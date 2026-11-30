@@ -64,7 +64,9 @@ remembered sign-in survives days away from the app. Both halves keep their
 sign-in encrypted: with the Android Keystore on Android, and with Windows'
 own encryption (DPAPI) on Windows. On Linux and macOS the files can only be
 read by your user. Sign-ins are left out of Android backups and device
-transfers, so a restored phone signs in again.
+transfers, so a restored phone signs in again. Downloads are left out too: a restored phone
+forgets downloads whose files didn't come back, so they can be saved again
+(1.6.28).
 
 **Your sign-in only goes to your server.** It is sent only to the exact
 address you connected to (scheme, host and port), and removed from any request
@@ -194,6 +196,9 @@ extension engine's state (workers, memory, download slots, restarts).
 ### Account and administration
 
 - **Account:** avatar, email, password, offline download folder, sign out.
+- **Content Preferences:** your own languages, 18+ visibility and download-all
+  setting; anything you leave alone follows the server's defaults (1.6.28;
+  it used to be under Settings).
 - **Site Logins** (Owner only): sign-ins for sites that sell chapters
   (username and password, or a pasted session cookie), with a test button,
   the auto-buy switch, and auto-buy's limits: most coins per chapter and most

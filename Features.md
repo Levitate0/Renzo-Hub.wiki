@@ -66,7 +66,8 @@ own encryption (DPAPI) on Windows. On Linux and macOS the files can only be
 read by your user. Sign-ins are left out of Android backups and device
 transfers, so a restored phone signs in again. Downloads are left out too: a restored phone
 forgets downloads whose files didn't come back, so they can be saved again
-(1.6.28).
+(1.6.28). Changing your own Shiori email asks for your current password
+(1.6.29).
 
 **Your sign-in only goes to your server.** It is sent only to the exact
 address you connected to (scheme, host and port), and removed from any request
@@ -139,6 +140,10 @@ Search across every installed source, filter by source and by tags
   gaps, preloading, tap zones, page number, keyboard shortcuts (rebindable),
   infinite scroll into the next chapter, mark read on last page, and the
   reader cache.
+- **Paid chapters while scrolling (1.6.29).** Infinite scroll stops at a paid
+  next chapter and says so, with **Open** to go to its buy screen. "Mark read on
+  last page" counts only a chapter you read up to the end, not one you land on
+  by scrolling up into it.
 - **Chapter breaks.** In the continuous modes the end of a chapter is a
   full-width band showing the finished chapter and what is up next, with Back
   to series. **Stop flicks at chapter breaks** (on by default) makes a fast

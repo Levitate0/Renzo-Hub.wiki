@@ -247,7 +247,8 @@ bar.
   specials).
 - Episode list with each episode's air date ("Airs …" for upcoming ones),
   watched and saved badges, and per-episode menus: mark watched, download on
-  the server, save to device.
+  the server, save to device, delete the server download (press twice;
+  1.6.30+).
 - Season actions: Download season (server), Save season offline (device; not
   on TV), Mark season watched.
 
@@ -319,6 +320,11 @@ connection.
   episodes the server already has a file for can be saved. Both built-in
   players play saved episodes without a network; the external player does
   not use them.
+- **Per account:** each saved chapter or episode belongs to the account that
+  saved it, and only that account sees it, also offline (1.6.30+). If two
+  accounts save the same item, the device keeps one copy, and removing it for
+  one account keeps it for the other. Items saved before 1.6.30 are shown to
+  every account.
 - **Interrupted saves resume:** a batch cut off part-way (Android closing
   the app, the window closed on Windows) stays queued and carries on the next
   time the app opens, skipping what already finished (1.6.22+).

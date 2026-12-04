@@ -101,9 +101,8 @@ line, with the line breaks turned into spaces.
   source; sort by name or last change; five card sizes.
 - **Collections** are your own lists; series can be in several. Collections
   and categories can be reordered by dragging or with Move up / Move down.
-- **Add Series** (Manager and up — the button is hidden below that, as the
-  server only lets managers add series) searches the server's sources and
-  adds the series. "Track all" links the library to
+- **Add Series** (every account since 1.6.31, with Shiori 1.6.35+) searches
+  your enabled sources and adds the series to your own library. "Track all" links the library to
   a connected tracker.
 - Owners can switch between "My library" and "All libraries".
 

@@ -266,7 +266,7 @@ bar.
 | Seek preview frames | yes | — |
 | Keyboard | media keys, D-pad | Space/K, J/L or arrows, Up/Down volume, M, F, C, Esc |
 | Resume | yes, from the server (so from any device), then the device | yes |
-| Touch | tap shows the controls; tap the video again to hide them | — |
+| Touch | tap shows the controls, tap again to hide them; double tap left/right half seeks 10 s; back arrow top left (1.6.33+) | — |
 | Up next | countdown card with Play now / Cancel | countdown card with Play now / Cancel |
 | Plays saved episodes offline | yes | yes |
 

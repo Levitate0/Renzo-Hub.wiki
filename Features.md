@@ -230,7 +230,10 @@ extension engine's state (workers, memory, download slots, restarts).
 ### Sections
 
 Discover, Library, Updates, History and Downloads, plus search from the top
-bar.
+bar. Since 1.6.34 (with Renzo 1.5.15+) search asks AniList straight from your
+device, on its own quota, so it doesn't share the server's AniList limit. The
+server still groups the results into series, and searches itself if AniList
+can't be reached from the device.
 
 - **Discover** — a spotlight of trending titles and rows for Trending,
   Recommended and New & this season, each with *See all*.

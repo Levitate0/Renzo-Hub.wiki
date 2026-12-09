@@ -100,7 +100,8 @@ line, with the line breaks turned into spaces.
   category (when the server uses categorised folders), collection, genre and
   source; sort by name or last change; five card sizes.
 - **Collections** are your own lists; series can be in several. Collections
-  and categories can be reordered by dragging or with Move up / Move down.
+  and categories can be reordered by dragging or with Move up / Move down. In the
+  picker only the list scrolls, so "New collection" stays in view (1.6.35).
 - **Add Series** (every account since 1.6.31, with Shiori 1.6.35+) searches
   your enabled sources and adds the series to your own library. "Track all" links the library to
   a connected tracker.

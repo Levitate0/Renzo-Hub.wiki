@@ -60,6 +60,23 @@ sha256sum RenzoHub-1.6.14.apk RenzoHub-Setup-1.6.14.exe > SHA256SUMS
 The file is the plain `sha256sum` format (`<hash>  <file name>`, one line per
 file), so users can check a download with `sha256sum -c SHA256SUMS`.
 
+## 4b. In-app update files
+
+The app's updater reads `hub-update.json` from the latest release and, on
+Windows, fetches changed entries from `RenzoHub.jar` by byte range. Both must
+be on every release, under exactly these names:
+
+```bash
+cp app/build/outputs/apk/release/app-release.apk out/RenzoHub.apk
+tools/hub-update-manifest.sh notes.md   # needs out/RenzoHub.apk, RenzoHub-Setup.exe, RenzoHub.jar, runtime.txt
+```
+
+`build-windows-exe.sh` leaves `RenzoHub.jar` and `runtime.txt` in `OUT_DIR`.
+The manifest records each asset's SHA-256 and size, the release notes (shown
+in the update prompt) and the Windows runtime (JDK + libVLC version). When
+that runtime changes, Windows installs download the full installer instead of
+patching the jar.
+
 ## 5. Tag
 
 Tags are annotated and named `v<versionName>`:
@@ -102,4 +119,5 @@ gh release create v1.6.14 RenzoHub-1.6.14.apk RenzoHub-Setup-1.6.14.exe SHA256SU
 - [ ] Installer built with `VERSION` set
 - [ ] `SHA256SUMS` covers both files
 - [ ] Annotated tag `v<version>` pushed together with `main`
-- [ ] Release titled `Renzo Hub <version>` with all three assets and a changelog
+- [ ] `hub-update.json` and `RenzoHub.jar` attached (in-app updates read them)
+- [ ] Release titled `Renzo Hub <version>` with all assets and a changelog

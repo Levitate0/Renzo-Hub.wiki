@@ -72,8 +72,9 @@ The same APK works on Android TV and shows up in the TV launcher.
    `%LOCALAPPDATA%\Programs\Renzo Hub` and adds Start menu and desktop
    shortcuts. If you pick another folder, it installs into a `Renzo Hub`
    folder inside it, never straight into the folder you picked.
-3. To update, run the newer installer. It closes a running copy of Renzo Hub
-   first and installs over it.
+3. To update, choose **Update** when the app offers a new version (1.6.39 and
+   later), or run the newer installer, which closes a running copy first and
+   installs over it.
 
 The installer includes its own Java runtime and video player libraries
 (libVLC), so nothing else needs to be installed.
@@ -83,6 +84,21 @@ uninstaller removes only the files it installed, and the install folder only if
 nothing else is left in it. Your settings, sign-ins and downloads in
 `%APPDATA%\RenzoHub` are left in place; delete that folder too if you want to
 remove everything.
+
+## Updates
+
+From 1.6.39, Renzo Hub checks GitHub for a newer release when it starts and
+asks *"Do you want to update now?"*. **Later** dismisses it until the next
+launch; nothing is downloaded unless you press **Update**.
+
+- **Windows:** only the changed parts of the app are downloaded (checked
+  file by file), then the app restarts on the new version. When a release
+  changes the bundled Java or video player, the full installer is downloaded
+  and run instead.
+- **Android:** the APK is downloaded, checked against the release's SHA-256,
+  and Android's own install screen opens. The first time, Android asks you to
+  allow Renzo Hub to install apps. Android only accepts it if it is signed with
+  the same key as the installed app.
 
 ## First run: connecting to your servers
 

@@ -109,12 +109,13 @@ line, with the line breaks turned into spaces.
 
 ### Browse
 
-Search across every installed source, filter by source and by tags
-(include or exclude), and open a series to add it, open the source page, or
+Search across every installed source, filter by source, by tags
+(include or exclude) and by **Status** *(1.6.40+; untick Cancelled, Completed
+and so on to hide them)*, and open a series to add it, open the source page, or
 **Read** a chapter as a live preview (preview reading does not save progress).
 
-**Save as default** *(1.6.32+)* in the tag filter saves the source and tags as
-your account's default, shared with the web; Browse opens with it, and **Use
+**Save as default** *(1.6.32+)* in the tag filter saves the source, tags and
+hidden statuses as your account's default, shared with the web; Browse opens with it, and **Use
 default** brings it back. With 18+ hidden, adult tags you picked are not
 applied or shown.
 

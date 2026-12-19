@@ -103,7 +103,10 @@ line, with the line breaks turned into spaces.
   and categories can be reordered by dragging or with Move up / Move down. In the
   picker only the list scrolls, so "New collection" stays in view (1.6.35).
 - **Add Series** (every account since 1.6.31, with Shiori 1.6.35+) searches
-  your enabled sources and adds the series to your own library. "Track all" links the library to
+  your enabled sources and adds the series to your own library. Since 1.6.42 the
+  window is the same as the web's: pick the sources to search, tick results, then
+  choose per source which one is Permanent and which gives the cover, title and
+  status. **More options** sets the storage folder and category. "Track all" links the library to
   a connected tracker.
 - Owners can switch between "My library" and "All libraries".
 

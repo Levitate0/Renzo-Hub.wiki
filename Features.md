@@ -106,7 +106,7 @@ line, with the line breaks turned into spaces.
   your enabled sources and adds the series to your own library. Since 1.6.42 the
   window is the same as the web's: pick the sources to search, tick results, then
   choose per source which one is Permanent and which gives the cover, title and
-  status. **More options** sets the storage folder and category. "Track all" links the library to
+  status. The folder and category are picked automatically. "Track all" links the library to
   a connected tracker.
 - Owners can switch between "My library" and "All libraries".
 

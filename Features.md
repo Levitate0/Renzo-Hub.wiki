@@ -46,6 +46,9 @@ whose certificate isn't trusted is refused. The address is checked before it is
 saved; "Use a different server" on the sign-in screen changes it later, and
 "Back to app picker" leaves the half. See [Installing](Installing#first-run-connecting-to-your-servers).
 
+The Connect and sign-in screens look the same in both halves (since 1.6.44); only
+the logo and the example addresses differ.
+
 | | Renzo Shiori | Renzo |
 |---|---|---|
 | Username and password | yes, with **Remember me** (on by default) | yes, with **Remember me** |

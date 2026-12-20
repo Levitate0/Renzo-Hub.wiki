@@ -34,7 +34,7 @@ Deleted straight away, with no retention period:
 
 ## Deleting data without deleting the account
 
-You can clear your history, reading or watch progress, library entries and profile picture yourself from the app at any time, and remove a tracker or debrid connection under your account's settings.
+See [Deleting your data](Delete-your-data) for step-by-step instructions.
 
 ## What's on your device
 

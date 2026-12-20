@@ -15,3 +15,4 @@
 - [Releases](https://github.com/Levitate0/Renzo-Hub/releases)
 - [Source](https://github.com/Levitate0/Renzo-Hub)
 - [Delete your account](Delete-your-account)
+- [Delete your data](Delete-your-data)

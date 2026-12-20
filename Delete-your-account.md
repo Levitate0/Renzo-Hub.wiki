@@ -8,7 +8,7 @@
 
 1. Ask the server's owner to delete your account. They can do it in a minute:
    - **Renzo:** account menu → **Users** → the bin icon next to your name.
-   - **Renzo Shiori:** account menu → **Users** → **Delete** next to your name.
+   - **Renzo Shiori:** account menu → **Users** → the ⋯ menu next to your name → **Delete…**
 2. Once it is deleted you are signed out on every device, including Renzo Hub.
 
 **If you run the server yourself** (you are its owner): the owner account is the server itself. Stop the server and delete its data folder (`/data` for Renzo, the configured data folder for Renzo Shiori). That removes every account and everything stored for them.

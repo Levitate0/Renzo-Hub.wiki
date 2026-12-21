@@ -247,7 +247,9 @@ server still groups the results into series, and searches itself if AniList
 can't be reached from the device.
 
 - **Discover** — a spotlight of trending titles and rows for Trending,
-  Recommended and New & this season, each with *See all*.
+  Recommended and New & this season, each with *See all*. Without a linked
+  AniList or MyAnimeList account it shows a note (1.6.48) saying what one adds
+  (list import, progress sync, auto-download), with **Link an account** and ×.
 - **Library** — your titles, filtered by folder and list (Watchlist,
   Favourites, your own lists), sorted by date added or name; new folders;
   **Import AniList / MAL**.
@@ -307,7 +309,10 @@ from a server or AniList can be read as a player option.
 The **Track** button on a title opens a dialog with status (Watching,
 Completed, Plan to watch, Paused, Dropped, Rewatching), episode progress and
 score, and **Sync** pushes it to AniList and/or MyAnimeList. Connect your
-tracker accounts under Account → Required credentials. Watching an episode
+tracker accounts under Account → Required credentials. With Renzo 1.5.22 and
+Renzo Shiori 1.6.45 or newer, **Connect** signs in on AniList or MyAnimeList in
+your browser and returns through a short "Return to *your server*?" page; no
+separate auth service is involved. Watching an episode
 updates tracking on the server.
 
 ### Account and administration

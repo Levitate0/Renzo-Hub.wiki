@@ -229,7 +229,10 @@ extension engine's state (workers, memory, download slots, restarts).
 - Controls your role can't use are hidden, as on the web UI.
 - **The tour** walks through the interface. It opens by itself the first
   time an account signs in (once per account, remembered on the server like
-  the web's), and **Take a tour** in the avatar menu replays it.
+  the web's), and **Take a tour** in the avatar menu replays it. Since 1.6.45
+  it visits every page your role can open and shows placeholder series,
+  sources and episodes instead of your library; nothing you tap during the
+  tour is saved, and your own library comes back when it closes.
 
 ---
 
@@ -393,5 +396,11 @@ The same APK runs on Android TV, with both halves available from the picker.
 - Configuration screens that are impractical with a remote — Renzo Shiori's
   Sources, Settings, Users, Trackers, Appearance and Import — show the
   server's web address instead, to do on a computer or tablet.
+- **Back** walks back one page at a time. At a half's home page it leaves
+  the app, but a fast second or third Back (within about half a second) is
+  ignored there, so a quick double press from a series page no longer exits
+  (1.6.47). Back also closes the Shiori menu drawer, and on Renzo search
+  results returns to Discover. These apply to phones and tablets too (the
+  fast-press guard needs a Back key or 3-button navigation, not gestures).
 - Not on TV: release notifications, saving a whole season offline, and a few
   reader options (tap zones, flick stop, keyboard shortcuts).

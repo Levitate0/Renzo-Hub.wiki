@@ -96,9 +96,13 @@ launch; nothing is downloaded unless you press **Update**.
   changes the bundled Java or video player, the full installer is downloaded
   and run instead.
 - **Android:** the APK is downloaded, checked against the release's SHA-256,
-  and Android's own install screen opens. The first time, Android asks you to
-  allow Renzo Hub to install apps. Android only accepts it if it is signed with
-  the same key as the installed app.
+  and installed over the existing app. The first time, Android asks you to
+  allow Renzo Hub to install apps and to confirm the update. From 1.6.45, on
+  Android 12 and newer, later updates then install without another prompt.
+  Android only accepts an update signed with the same key as the installed app.
+- **Google Play:** the Play Store copy has no built-in updater; Play updates
+  it. It is signed with the same key as the GitHub APK, so either can update
+  the other.
 
 ## First run: connecting to your servers
 

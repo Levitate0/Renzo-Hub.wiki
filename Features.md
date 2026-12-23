@@ -204,6 +204,11 @@ Four tabs (not available on TV):
   downloads a chapter again from a higher-priority source once that source has
   it free. It works only while the server owner allows it, through the switch
   of the same name under Settings → Downloads.
+  **Replace permanent copies** (1.6.51+, on by default) appears there only
+  while the owner turns on **Let the top source replace permanent copies** in
+  Settings → Downloads. It lets the top source's copy replace a permanent
+  source's file for your series. The owner has it too, so they can offer it to
+  others and keep it off for themselves.
 - **Health** (Manager and up) — each source your series use, marked Not working, Struggling,
   Working or No activity, with recent failures and download success. A failing
   source has a **Migrate** button.

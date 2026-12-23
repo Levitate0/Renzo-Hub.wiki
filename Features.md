@@ -134,7 +134,9 @@ applied or shown.
   turns it on or off for that series; tapping back to your account setting
   makes the series follow the account again).
 - **Chapters:** filter, Download all, Check purchases, Mark all read,
-  multi-select (download, save offline, mark read/unread, delete), per-chapter
+  multi-select (download, save offline, mark read/unread, delete; press and
+  hold a chapter, or hold OK on a TV remote, to start it with that chapter
+  selected, 1.6.50+), per-chapter
   "Re-download from" a chosen source. Paid chapters show as
   "Locked · purchase on source"; **Check purchases** asks the server to
   re-check them against your site logins.

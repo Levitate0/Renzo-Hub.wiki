@@ -198,6 +198,10 @@ Four tabs (not available on TV):
   **Settings…** are Owner only, and hidden for everyone else.
 - **Default priority order** — your ranking of sources for new series, with
   Apply to All Series.
+  Its **Re-download from the top source** switch (on by default, 1.6.49+)
+  downloads a chapter again from a higher-priority source once that source has
+  it free. It works only while the server owner allows it, through the switch
+  of the same name under Settings → Downloads.
 - **Health** (Manager and up) — each source your series use, marked Not working, Struggling,
   Working or No activity, with recent failures and download success. A failing
   source has a **Migrate** button.
